@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vlm-dataflywheel"
+version = "0.1.0"
+description = "A lightweight toolkit for multimodal dataset triage and quality scoring"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "かき氷" }]
+keywords = ["multimodal", "dataset", "vlm", "quality"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License"
+]
+
+[project.scripts]
+vlm-dataflywheel = "vlm_dataflywheel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
