@@ -12,6 +12,7 @@ class SampleSignals:
     vision_confidence: float
     instruction_depth: float
     image_entropy: float
+    cross_modal_consistency: float = 0.5
 
 
 def _clamp(value: float, lo: float = 0.0, hi: float = 1.0) -> float:
@@ -36,6 +37,7 @@ def score_sample(signals: SampleSignals) -> float:
     depth = _clamp(signals.instruction_depth)
     entropy = _clamp(signals.image_entropy)
     ocr_balance = _ocr_balance_score(signals.ocr_density)
+    consistency = _clamp(signals.cross_modal_consistency)
 
     length_boost = min(math.log1p(len(signals.text)) / 5.0, 0.2)
     penalty = _caption_penalty(signals.caption)
@@ -44,7 +46,8 @@ def score_sample(signals: SampleSignals) -> float:
         0.35 * depth
         + 0.30 * vision
         + 0.20 * ocr_balance
-        + 0.15 * entropy
+        + 0.10 * entropy
+        + 0.05 * consistency
         + length_boost
         - penalty
     )

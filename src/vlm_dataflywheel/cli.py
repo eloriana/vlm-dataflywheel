@@ -36,6 +36,7 @@ def cmd_score(args: argparse.Namespace) -> None:
             vision_confidence=float(row.get("vision_confidence", 0.0)),
             instruction_depth=float(row.get("instruction_depth", 0.0)),
             image_entropy=float(row.get("image_entropy", 0.0)),
+            cross_modal_consistency=float(row.get("cross_modal_consistency", 0.5)),
         )
         row["quality_score"] = score_sample(signals)
         scored.append(row)

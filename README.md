@@ -65,8 +65,16 @@ Final score is a weighted blend:
 - instruction depth and vision confidence increase usefulness
 - low/high OCR density can hurt quality (middle range is usually better)
 - near-empty captions are penalized
+- optional cross-modal consistency boosts aligned image-text pairs
 
 The exact formula is in `src/vlm_dataflywheel/scoring.py`.
+
+## Roadmap
+
+- [x] Heuristic quality scoring
+- [x] Near-duplicate filtering
+- [x] Top-k selection for quick LoRA runs
+- [ ] Plug-in model-based scorer hooks (CLIP/VLM logits)
 
 ## Inspiration
 
