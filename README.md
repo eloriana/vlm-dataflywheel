@@ -41,6 +41,9 @@ vlm-dataflywheel select \
   --input /tmp/deduped.jsonl \
   --output /tmp/top.jsonl \
   --top-k 2
+
+# 4) report score distribution
+vlm-dataflywheel report --input /tmp/deduped.jsonl
 ```
 
 ## Data format
@@ -55,7 +58,8 @@ Each line is a JSON object:
   "ocr_density": 0.34,
   "vision_confidence": 0.83,
   "instruction_depth": 0.71,
-  "image_entropy": 0.58
+  "image_entropy": 0.58,
+  "cross_modal_consistency": 0.77
 }
 ```
 

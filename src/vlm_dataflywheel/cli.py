@@ -55,6 +55,23 @@ def cmd_select(args: argparse.Namespace) -> None:
     _write_jsonl(Path(args.output), rows[: int(args.top_k)])
 
 
+def cmd_report(args: argparse.Namespace) -> None:
+    rows = _read_jsonl(Path(args.input))
+    scores = [float(r.get("quality_score", 0.0)) for r in rows]
+    if not scores:
+        print(json.dumps({"count": 0, "mean": 0.0, "min": 0.0, "max": 0.0}, ensure_ascii=False))
+        return
+
+    mean = sum(scores) / len(scores)
+    report = {
+        "count": len(scores),
+        "mean": round(mean, 6),
+        "min": round(min(scores), 6),
+        "max": round(max(scores), 6),
+    }
+    print(json.dumps(report, ensure_ascii=False))
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Multimodal dataset triage toolkit")
     sub = parser.add_subparsers(required=True)
@@ -75,6 +92,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_select.add_argument("--output", required=True)
     p_select.add_argument("--top-k", type=int, default=100)
     p_select.set_defaults(func=cmd_select)
+
+    p_report = sub.add_parser("report")
+    p_report.add_argument("--input", required=True)
+    p_report.set_defaults(func=cmd_report)
 
     return parser
 
