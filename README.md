@@ -87,3 +87,8 @@ This project is inspired by lightweight finetuning/data filtering workflows in o
 ## License
 
 MIT
+
+## Notes for Production
+
+- Keep this heuristic stage before expensive VLM scoring to reduce cost.
+- Pair this with a model-based classifier for higher precision.
